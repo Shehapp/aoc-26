@@ -1,31 +1,23 @@
 package main
 
 import (
-	"bufio"
+	"aoc-26/internal/input"
 	"fmt"
 	"os"
 	"strconv"
 )
 
 func Solve() {
-	file, err := os.Open("input.txt")
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
-	defer file.Close()
-
-	scanner := bufio.NewScanner(file)
 	freq := map[int]int{}
-	for scanner.Scan() {
-		v, err := strconv.Atoi(scanner.Text())
+	err := input.WalkFile("input.txt", func(lineNum int, line string) error {
+		v, err := strconv.Atoi(line)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
+			return fmt.Errorf("line %d: %w", lineNum, err)
 		}
 		freq[v]++
-	}
-	if err := scanner.Err(); err != nil {
+		return nil
+	})
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
