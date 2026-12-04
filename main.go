@@ -94,7 +94,12 @@ func run(day, part int) error {
 	defer os.RemoveAll(tempDir)
 
 	pluginPath := filepath.Join(tempDir, "solver.so")
-	build := exec.Command("go", "build", "-buildmode=plugin", "-o", pluginPath, packagePath)
+	buildArgs := []string{"build", "-buildmode=plugin"}
+	if os.Getenv("AOC_DEBUG") == "1" {
+		buildArgs = append(buildArgs, "-gcflags=all=-N -l")
+	}
+	buildArgs = append(buildArgs, "-o", pluginPath, packagePath)
+	build := exec.Command("go", buildArgs...)
 	if output, err := build.CombinedOutput(); err != nil {
 		return fmt.Errorf("build solver for day %d part %d: %w\n%s", day, part, err, output)
 	}
