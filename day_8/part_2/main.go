@@ -9,14 +9,17 @@ import (
 	"strings"
 )
 
+const G uint64 = 100000000000000
+const A uint64 = 14142135 //a^2 + a >= 100000000000000
+
 func Solve() {
 
-	str := ""
+	str := make([]byte, 0, 2*int(A))
 	var start uint64
 	var length int
 	err := input.WalkFile("input.txt", func(lineNum int, line string) error {
 		if 1 == lineNum {
-			str = strings.Fields(line)[1]
+			str = append(str, strings.Fields(line)[1]...)
 		} else if 2 == lineNum {
 			tmpp, _ := strconv.Atoi(strings.Fields(line)[2])
 			start = uint64(tmpp)
@@ -32,8 +35,6 @@ func Solve() {
 		os.Exit(1)
 	}
 
-	const G uint64 = 100000000000000
-	const A uint64 = 14142135 //a^2 + a >= 100000000000000
 
 	b := uint64(A) * uint64(A+1) / uint64(2)
 	b += uint64(len(str))
@@ -42,14 +43,13 @@ func Solve() {
 
 	steps := 0
 	for uint64(len(str)) < 2*A {
-		runes := []rune(str[steps : 2*steps+1])
+		for i := 2 * steps; i >= steps; i-- {
+			str = append(str, str[i])
+		}
 		steps++
-		slices.Reverse(runes)
-		str = str + string(runes)
 	}
 
-	runes := []rune(str[(A + 1) : 2*(A+1)+1])
+	runes := str[(A + 1) : 2*(A+1)+1]
 	slices.Reverse(runes)
-	str = string(runes)
-	fmt.Println(str[diff:diff+uint64(length)])
+	fmt.Println(string(runes[diff:diff+uint64(length)]))
 }
