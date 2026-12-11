@@ -58,7 +58,7 @@ func parseArgs(args []string) (int, int, error) {
 }
 
 func findOnlyPart(day int) (int, error) {
-	entries, err := os.ReadDir(fmt.Sprintf("day_%d", day))
+	entries, err := os.ReadDir(fmt.Sprintf("day0x%02d", day))
 	if err != nil {
 		return 0, fmt.Errorf("read day %d directory: %w", day, err)
 	}
@@ -84,7 +84,7 @@ func findOnlyPart(day int) (int, error) {
 }
 
 func run(day, part int) error {
-	dayDir := fmt.Sprintf("day_%d", day)
+	dayDir := fmt.Sprintf("day0x%02d", day)
 	packagePath := fmt.Sprintf("./%s/part_%d", dayDir, part)
 
 	tempDir, err := os.MkdirTemp("", "aoc-26-plugin-*")
